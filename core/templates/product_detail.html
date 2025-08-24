@@ -1,0 +1,197 @@
+{% extends "layout/base.html" %}
+{% load static %}
+
+{% block title %}{{ product.name }} | Mega Jewellery{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/product_detail.css' %}">
+
+<!-- Breadcrumbs -->
+<div class="pd-breadcrumb mj-container">
+  <a href="{% url 'home' %}">Home</a> <span>›</span>
+  <a href="{% url 'rental' %}">Collections</a> <span>›</span>
+  <a href="{% url 'rental' %}?category={{ product.category.slug }}">{{ product.category.name }}</a> <span>›</span>
+  <span>Add to cart</span>
+</div>
+
+<div class="pd-wrap mj-container">
+  <!-- LEFT: 3 thumbs stacked + big image -->
+  <aside class="pd-left">
+    <div class="pd-thumbs">
+      {% for t in small_thumbs %}
+        <img src="{{ t }}" alt="thumb {{ forloop.counter }}">
+      {% endfor %}
+    </div>
+    <div class="pd-big">
+      {% if big_image %}
+        <img src="{{ big_image }}" alt="{{ product.name }}">
+      {% endif %}
+    </div>
+  </aside>
+
+  <!-- RIGHT: Content -->
+  <section class="pd-right">
+    <h1 class="pd-title">{{ product.name }}</h1>
+
+    <!-- 5-line description (fallbacks if empty) -->
+    <div class="pd-lines">
+      <p>
+        {% if product.short_tagline %}
+          {{ product.short_tagline }}
+        {% else %}
+          Designed to dazzle and crafted for comfort, this timeless piece complements both everyday wear and special occasions.
+        {% endif %}
+      </p>
+      <p>Hand-finished details enhance its elegant silhouette and brilliant shine.Thoughtfully balanced for a lightweight feel without compromising presence.Premium materials ensure lasting luster and enduring style.Rent it, style it, love it — and return with complete ease.</p>
+    </div>
+
+    <!-- Spec bar: one border, inner dividers not touching top/bottom -->
+    <div class="pd-specbar">
+      <div class="cell">
+        <div class="label">Size</div>
+        <div class="value">
+          <select id="sizeSelect">
+            <option value="4"  {% if default_size == 4  %}selected{% endif %}>4</option>
+            <option value="5"  {% if default_size == 5  %}selected{% endif %}>5</option>
+            <option value="6"  {% if default_size == 6  %}selected{% endif %}>6</option>
+            <option value="7"  {% if default_size == 7  %}selected{% endif %}>7</option>
+            <option value="8"  {% if default_size == 8  %}selected{% endif %}>8</option>
+            <option value="9"  {% if default_size == 9  %}selected{% endif %}>9</option>
+            <option value="10" {% if default_size == 10 %}selected{% endif %}>10</option>
+            <option value="11" {% if default_size == 11 %}selected{% endif %}>11</option>
+            <option value="12" {% if default_size == 12 %}selected{% endif %}>12</option>
+            <option value="13" {% if default_size == 13 %}selected{% endif %}>13</option>
+            <option value="14" {% if default_size == 14 %}selected{% endif %}>14</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="label">Metal</div>
+        <div class="value">
+          {% if product.material %}{{ product.material.name }}{% else %}—{% endif %}
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="label">Size</div>
+        <div class="value" id="sizeMirror">{{ default_size }} ({{ default_mm }})</div>
+      </div>
+
+      <div class="cell">
+        <button type="button" class="pd-customize">Customize</button>
+      </div>
+    </div>
+
+    <!-- Color dots -->
+    <div class="pd-colors">
+      <div class="title">Color - <span id="colorTitle">{{ default_color }}</span></div>
+      <div class="chips" id="colorChips">
+        {% for c in colors %}
+          <button
+            type="button"
+            class="chip {% if forloop.first %}active{% endif %}"
+            data-color="{{ c }}"
+            style="
+              {% if c == 'Yellow Gold' %}background:#F1C40F;
+              {% elif c == 'Rose Gold' %}background:#E6A7A1;
+              {% elif c == 'Copper' %}background:#B87333;
+              {% elif c == 'Brass' %}background:#B5A642;
+              {% elif c == 'White Gold' %}background:#E6E6E6;
+              {% else %}background:#CCCCCC;
+              {% endif %}
+            ">
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Qty + Book Now -->
+    <form action="{% url 'add_to_cart' product.id %}" method="post" class="pd-book">
+      {% csrf_token %}
+      <input type="hidden" name="size" id="sizeField" value="{{ default_size }}">
+      <input type="hidden" name="color" id="colorField" value="{{ default_color }}">
+      <div class="qty">
+        <button type="button" id="minus">−</button>
+        <input type="text" id="qtyInput" name="qty" value="1" readonly>
+        <button type="button" id="plus">+</button>
+      </div>
+      <button class="book-btn" type="submit">BOOK NOW</button>
+    </form>
+
+    <!-- 2-per-row info (static) -->
+    <div class="pd-accord">
+      <div class="row"><span>Delivery</span><span class="caret">▾</span></div>
+      <div class="row"><span>Payment</span><span class="caret">▾</span></div>
+      <div class="row"><span>Warranty</span><span class="caret">▾</span></div>
+      <div class="row"><span>Care</span><span class="caret">▾</span></div>
+    </div>
+  </section>
+</div>
+
+<!-- Bottom description + SAME 3 images again -->
+<section class="pd-desc mj-container">
+  <h2>DESCRIPTION</h2>
+  <p>
+    {% if product.description %}
+      {{ product.description }}
+    {% else %}
+      This piece blends classic contours with modern refinement for a look that’s always in style.
+    {% endif %}
+  </p>
+  <p>Each component is precision-set to maximize brilliance and minimize bulk.Comfortable for all-day wear with a smooth inner profile, and also whether you're attending a formal event, a casual outing, or a special celebration, it adds a sophosticated touch to your look.</p>
+
+  <div class="pd-desc-gap"></div>
+
+  <p>Designed to dazzle and crafted for comfort, this timeless piece complements both everyday wear and special occasions.Elevate your occasion outfits with effortless sparkle.Perfect for gifting, styling, and celebrating life’s moments.</p>
+
+  <div class="pd-strip">
+    {% for t in small_thumbs %}
+      <div class="strip-item {% if forloop.counter == 2 %}big{% endif %}">
+        <img src="{{ t }}" alt="detail {{ forloop.counter }}">
+        {% if forloop.counter == 2 %}{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<script>
+  // ----- size mirror + hidden field -----
+  const sizeSel   = document.getElementById('sizeSelect');
+  const sizeMirror= document.getElementById('sizeMirror');
+  const sizeField = document.getElementById('sizeField');
+
+  function mmFrom(size) {
+    const val = parseFloat(size);
+    if (isNaN(val)) return '';
+    return (val * 4.7).toFixed(1) + 'mm';
+  }
+  sizeSel.addEventListener('change', function () {
+    sizeMirror.textContent = this.value + ' (' + mmFrom(this.value) + ')';
+    sizeField.value = this.value;
+  });
+
+  // ----- color chips -----
+  const chips      = document.querySelectorAll('#colorChips .chip');
+  const colorTitle = document.getElementById('colorTitle');
+  const colorField = document.getElementById('colorField');
+  chips.forEach(ch => ch.addEventListener('click', () => {
+    chips.forEach(c => c.classList.remove('active'));
+    ch.classList.add('active');
+    const chosen = ch.dataset.color;
+    colorTitle.textContent = chosen;
+    colorField.value = chosen;
+  }));
+
+  // ----- qty stepper -----
+  const minus = document.getElementById('minus');
+  const plus  = document.getElementById('plus');
+  const qty   = document.getElementById('qtyInput');
+  minus.addEventListener('click', () => {
+    qty.value = Math.max(1, parseInt(qty.value || '1') - 1);
+  });
+  plus.addEventListener('click', () => {
+    qty.value = Math.min(5, parseInt(qty.value || '1') + 1);
+  });
+</script>
+{% endblock %}

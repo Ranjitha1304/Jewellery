@@ -1,0 +1,82 @@
+{% extends "layout/base.html" %}
+{% load static %}
+{% block title %}Your Cart | Mega Jewellery{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/cart.css' %}">
+
+<div class="cart-wrap mj-container">
+  <h1>Your Cart</h1>
+
+  {% if items %}
+    <div class="cart-head">
+      <span>Product</span><span>Options</span><span>Qty</span><span>Price</span><span>Total</span><span></span>
+    </div>
+
+    {% for it in items %}
+      <div class="cart-row">
+        <div class="c-product">
+          <img src="{{ it.image }}" alt="{{ it.name }}">
+          <div>
+            <a href="{% url 'product_detail' it.slug %}" class="c-name">{{ it.name }}</a>
+          </div>
+        </div>
+
+        <div class="c-options">
+          <div>Metal: {{ it.material|default:"—" }}</div>
+          <div>Color: {{ it.color }}</div>
+          <div>Size: {{ it.size }}</div>
+        </div>
+
+        <div class="c-qty">
+          <form action="{% url 'update_cart' it.product_id %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="size" value="{{ it.size }}">
+            <input type="hidden" name="color" value="{{ it.color }}">
+            <button name="qty" value="{{ it.qty|add:'-1' }}" {% if it.qty <= 1 %}disabled{% endif %}>−</button>
+            <span>{{ it.qty }}</span>
+            <button name="qty" value="{{ it.qty|add:'1' }}" {% if it.qty >= 5 %}disabled{% endif %}>+</button>
+          </form>
+        </div>
+
+        <div class="c-price">₹{{ it.price|floatformat:0 }}</div>
+        <div class="c-total">₹{{ it.line_total|floatformat:0 }}</div>
+
+        <div class="c-remove">
+          <form action="{% url 'remove_from_cart' it.product_id %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="size" value="{{ it.size }}">
+            <input type="hidden" name="color" value="{{ it.color }}">
+            <button class="remove">×</button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+
+    <div class="cart-summary">
+      <div class="row"><span>Subtotal</span><span>₹{{ subtotal|floatformat:0 }}</span></div>
+      <div class="row total"><span>Total</span><span>₹{{ total|floatformat:0 }}</span></div>
+
+      <form action="{% url 'proceed_payment' %}" method="post">
+    {% csrf_token %}
+    <button class="checkout">Proceed to Payment</button>
+  </form>
+
+      <form action="{% url 'clear_cart' %}" method="post">
+        {% csrf_token %}
+        <button class="clear">Clear cart</button>
+      </form>
+    </div>
+  {% else %}
+    <p>Your cart is empty.</p>
+  {% endif %}
+</div>
+
+{% if messages %}
+  <div class="messages">
+    {% for message in messages %}
+      <div class="msg {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% endblock %}

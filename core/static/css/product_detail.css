@@ -1,0 +1,295 @@
+/* Base */
+* { box-sizing: border-box; }
+.pd-breadcrumb { margin-top: 16px; font-size: 14px; }
+.pd-breadcrumb a { text-decoration: none; color: #111; }
+.pd-breadcrumb span { margin: 0 6px; color: #999; }
+
+/* Wrap */
+.pd-wrap {
+  display: flex;
+  gap: 32px;
+  align-items: stretch;
+  margin-top: 22px;
+}
+
+/* LEFT: thumbs + big image (equal total height) */
+.pd-left {
+  flex: 1 1 55%;
+  display: flex;
+  gap: 14px;
+  max-height: 450px;             /* gives a target height so big = sum(thumbs) */
+}
+
+.pd-thumbs {
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pd-thumbs img {
+  width: 100%;
+  height: 0;                     /* allow flex to control height */
+  flex: 1;                       /* each thumb takes equal vertical space */
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #f3f3f3;
+}
+
+.pd-big {
+  flex: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f6f6f6;
+}
+
+.pd-big img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* RIGHT column */
+.pd-right { flex: 1 1 45%; }
+
+.pd-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 6px 0 10px;
+}
+
+.pd-lines p {
+  margin: 6px 0;
+  font-size: 16px;
+}
+
+/* Spec bar */
+.pd-specbar {
+  margin-top: 16px;
+  border: 1px solid #e6e6e6;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 8px;
+}
+
+.pd-specbar .cell {
+  flex: 1;
+  /* padding: 10px 14px; */
+  
+  position: relative;
+}
+
+.pd-specbar .cell + .cell::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 2px;          /* keeps gap from top */
+  bottom: 2px;       /* keeps gap from bottom */
+  width:1px;
+  background: black;
+}
+
+.pd-specbar .label {
+  font-size: 15px;
+  margin-bottom: 15px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.pd-specbar .value {
+    text-align: center;
+      font-weight: bold;
+
+}
+
+.pd-specbar .value select {
+  width: 70%;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 2px;
+  font-size: 14px;
+  background: #fff;
+  align-items: center;
+}
+
+.pd-customize {
+  width: 100%;
+  border: 1px solid #70DE51;
+  background: #70DE51;          /* black as requested */
+  color: black;
+  border-radius: 10px;
+  padding: 15px 0px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+/* Colors */
+.pd-colors { margin-top: 18px; }
+.pd-colors .title { font-size: 14px; color: #333; }
+.pd-colors .chips {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.pd-colors .chip {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  outline: 2px solid transparent;
+  cursor: pointer;
+}
+.pd-colors .chip.active {
+  outline-color: #000;       /* active one gets black ring */
+}
+
+/* Qty + Book Now */
+.pd-book {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pd-book .qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pd-book .qty button {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 10px;
+  background: #70DE51;       /* green buttons */
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#qtyInput {
+  width: 54px;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 8px 6px;
+  background: #fff;
+  font-size: 16px;
+}
+
+.book-btn {
+  background: #70DE51;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 22px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  cursor: pointer;
+  width: 100;
+}
+
+/* 2-per-row static info */
+.pd-accord {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.pd-accord .row {
+  flex: 0 0 calc(50% - 6px);
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fafafa;
+  font-size: 14px;
+}
+.pd-accord .caret { color: #999; cursor: pointer;}
+
+/* Description */
+.pd-desc { margin-top: 28px; }
+.pd-desc h2 { font-size: 18px; margin-bottom: 10px; }
+.pd-desc p { margin: 6px 0;   }
+.pd-desc-gap { height: 10px; }
+
+/* Bottom 3 images = SAME thumbs; center bigger, sides rectangular */
+/* Bottom 3 images strip */
+.pd-strip {
+  display: flex;
+  gap: 80px;        
+  width: 80%;
+  margin: auto;    
+  margin-top: 80px;
+  align-items: flex-start; /* align top edges */
+}
+
+.pd-strip .strip-item {
+  flex: 1;
+  height: 350px;         /* left & right same rectangle size */
+  border-radius: 14px;
+  /* overflow: hidden; */
+  background: #f6f6f6;
+  margin-top: 20px;
+}
+
+.pd-strip .strip-item.big {
+  flex: 3;                    /* center larger */
+  height: 400px;
+  margin-top: 0;
+  
+}
+
+.pd-strip .strip-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+    border-radius: 14px;
+
+}
+.pd-strip .strip-item .play {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: rgba(0,0,0,.65);
+  color: #fff;
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+/* -------------------- Responsive (your exact ranges) -------------------- */
+@media (min-width:320px) and (max-width:767px) {
+  .pd-wrap { flex-direction: column; gap: 20px; }
+  .pd-left { min-height: 420px; }
+  .pd-thumbs { width: 84px; gap: 8px; }
+  .pd-thumbs img { border-radius: 10px; }
+  .pd-big { border-radius: 12px; }
+  .pd-title { font-size: 22px; }
+  .pd-accord .row { flex: 1 1 100%; }
+  .pd-strip .strip-item { height: 180px; }
+  .pd-strip .strip-item.big { height: 220px; }
+}
+
+@media (min-width:768px) and (max-width:1023px) {
+  .pd-wrap { gap: 24px; }
+  .pd-left { min-height: 500px; }
+  .pd-thumbs { width: 96px; }
+  .pd-title { font-size: 24px; }
+  .pd-strip .strip-item { height: 200px; }
+  .pd-strip .strip-item.big { height: 240px; }
+}
+
+@media (min-width:1024px) and (max-width:1300px) {
+  .pd-left { min-height: 540px; }
+  .pd-thumbs { width: 102px; }
+  .pd-strip .strip-item { height: 210px; }
+  .pd-strip .strip-item.big { height: 250px; }
+}

@@ -1,0 +1,38 @@
+{% extends "layout/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet"/>
+
+<div class="auth-container">
+  <div class="auth-image">
+    <img src="{% static 'images/login.png' %}" alt="Jewellery">
+  </div>
+
+  <div class="auth-form">
+    <h2 class="title">Log In</h2>
+    <p>Don't have an account? <a href="{% url 'signup' %}">Sign up</a></p>
+
+    <form method="POST">
+      {% csrf_token %}
+      <input type="text" name="username" placeholder="User Name" required><br>
+      <input type="password" name="password" placeholder="Enter Your Password" required>
+
+      <div class="form-options">
+        <label><input type="checkbox"> Remember me</label>
+        <a href="#">Forget Password?</a>
+      </div>
+
+      <button type="submit" class="btn-primary">Login account</button>
+    </form>
+
+    <div class="divider">OR Signup With</div>
+    <div class="social-login">
+      <button class="google">Google</button>
+      <button class="facebook">Facebook</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

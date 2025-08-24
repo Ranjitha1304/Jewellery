@@ -1,0 +1,47 @@
+{% extends "layout/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/about-contact.css' %}">
+
+<section class="banner">
+  <img src="{{ about.banner.url }}" alt="About Us Banner">
+  <h1>About us</h1>
+</section>
+
+<div class="breadcrumb">
+  <a href="{% url 'home' %}">Home</a> > About
+</div>
+
+<div class="about-images">
+  <img src="{{ about.customer1.url }}" alt="Customer 1" class="rl">
+  <img src="{{ about.customer2.url }}" class="center" alt="Customer 2">
+  <img src="{{ about.customer3.url }}" alt="Customer 3" class="rl">
+</div>
+
+<div class="about-content">
+  <p>At Shine On Rentals, we believe luxury should be for everyone not just a privilege for a few. Founded with the vision to make high-end jewellery accessible, we specialize in providing elegant, affordable pieces for rent across India. Whether you’re a bride, bridesmaid, or simply dressing for a special occasion, our collection has something timeless and stunning just for you.</p>
+
+  <p>From antique temple sets to shimmering American diamond pieces, our catalogue celebrates both tradition and modern style. Each item is handpicked for its craftsmanship, elegance, and impact. Why buy when you can rent, look amazing, and return—no strings attached?</p>
+
+  <p>Our seamless online platform allows you to browse, book, and receive jewellery at your doorstep. After your event, simply pack it and send it back. No stress, no hassle. Each piece is professionally cleaned and inspected before and after use to ensure safety and hygiene.</p>
+
+  <p>We believe in fashion that’s sustainable, affordable, and memorable. Our mission is to help you look and feel your best while saving money and embracing style. At Shine On Rentals, we don’t just offer jewellery—we offer confidence, celebration, and sparkle.</p>
+</div>
+
+
+<div class="choose">
+<h1 style="text-align: center;">Why Choose US?</h1>
+<p><strong>Wide Collection:</strong>From Bridal to Festive, explore hundred of styles.</p>
+<p><strong>Affordable Luxury:</strong>Look royal without the price tag.</p>
+<p><strong>Hygienic & Safe:</strong>Every piece is thoroughly sanitized and inspected.</p>
+<p><strong>Convinient Rentals:</strong>Book online, get it delivered to your doorstep and return with ease.</p>
+
+
+
+
+
+</div>
+
+{% endblock %}

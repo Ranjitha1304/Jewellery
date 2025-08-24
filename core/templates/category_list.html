@@ -1,0 +1,78 @@
+{% extends "layout/base.html" %}
+{% load static %}
+
+{% block title %}{{ category.name }} | Mega Jewellery{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/rental.css' %}">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+
+<section class="rent-hero" style="background-image:url('{% if category.banner_image %}{{ category.banner_image.url }}{% else %}{% static 'images/placeholder-category.jpg' %}{% endif %}');">
+  <div class="rent-hero-overlay">
+    <h1 class="rent-hero-title">{{ category.name }}</h1>
+  </div>
+</section>
+
+<div class="mj-container breadcrumb">
+  <a href="{% url 'home' %}">Home</a> <span>›</span> <a href="{% url 'rental' %}">Collections</a> <span>›</span> <span>{{ category.name }}</span>
+</div>
+
+<div class="mj-container">
+  <section class="cards cards-4">
+    {% for p in page_obj %}
+      <article class="card">
+        <div class="card-img">
+          <img src="{{ p.main_image.url }}" alt="{{ p.name }}">
+          <form action="{% url 'wishlist_toggle' p.id %}" method="post" class="wish-form">
+            {% csrf_token %}
+            {% with wishlist_ids=request.session.wishlist_ids|default:list %}
+              {% if p.id in wishlist_ids %}
+                <button type="submit" class="heart filled"><i class='bx bxs-heart'></i></button>
+              {% else %}
+                <button type="submit" class="heart"><i class='bx bx-heart'></i></button>
+              {% endif %}
+            {% endwith %}
+          </form>
+        </div>
+        <div class="card-body">
+          <div class="row1">
+            <h3 class="pname">{{ p.name }}</h3>
+            <div class="rating"><i class='bx bxs-star'></i>{{ p.rating }}</div>
+          </div>
+          <div class="tagline">{{ p.short_tagline }}</div>
+          <div class="row2">
+            <div class="price">₹{{ p.price_per_day|floatformat:0 }}<span>/day</span></div>
+            <a href="#" class="rent-btn">Rent Now</a>
+          </div>
+        </div>
+      </article>
+    {% empty %}
+      <p>No products found.</p>
+    {% endfor %}
+
+    {% if page_obj.paginator.num_pages > 1 %}
+      <div class="pager">
+        {% if page_obj.has_previous %}
+          <a class="pg-btn" href="?page={{ page_obj.previous_page_number }}">‹</a>
+        {% else %}
+          <span class="pg-btn disabled">‹</span>
+        {% endif %}
+        {% for num in page_obj.paginator.page_range %}
+          {% if num == page_obj.number %}
+            <span class="pg-num active">{{ num }}</span>
+          {% elif num <= 3 or num > page_obj.paginator.num_pages-1 or (num >= page_obj.number-1 and num <= page_obj.number+1) %}
+            <a class="pg-num" href="?page={{ num }}">{{ num }}</a>
+          {% elif forloop.first or forloop.last %}
+            <span class="pg-ellipsis">…</span>
+          {% endif %}
+        {% endfor %}
+        {% if page_obj.has_next %}
+          <a class="pg-btn" href="?page={{ page_obj.next_page_number }}">›</a>
+        {% else %}
+          <span class="pg-btn disabled">›</span>
+        {% endif %}
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

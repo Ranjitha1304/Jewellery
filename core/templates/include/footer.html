@@ -1,0 +1,47 @@
+  {% load static %}
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="mj-container footer-grid">
+      <div class="footer-col">
+        <img src="{% static 'images/footerlogo.png' %}" alt="Mega Jewellery" class="footer-logo">
+        <p>Exquisite jewelry crafted with passion,precision, and the finest materials for life's most precious moments.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <ul>
+          <li><a href="#">Diamond Collection</a></li>
+          <li><a href="#">Gemstone Collection</a></li>
+          <li><a href="#">Pearl Collection</a></li>
+          <li><a href="#">Wedding &amp; Engagement</a></li>
+          <li><a href="#">Limited Editions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="{% url 'contact_us' %}">Contact Us</a></li>
+          <li><a href="#">Shipping &amp; Returns</a></li>
+          <li><a href="#">Care &amp; Maintenance</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Warranty</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Craftsmanship</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-divider"></div>
+    <p class="copyright">© 2025 Mega Jewellery. All rights reserved.</p>
+  </footer>

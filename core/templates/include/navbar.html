@@ -1,0 +1,50 @@
+  {% load static %}
+
+  <!-- Fixed Navbar -->
+  <header class="mj-navbar">
+    <div class="mj-container">
+      <!-- Left: logo image -->
+      <a href="{% url 'home' %}" class="logo-link">
+        <img src="{% static 'images/navlogo.png' %}" alt="Mega Jewellery" class="logo-img">
+      </a>
+
+      <!-- Center: nav menu -->
+      <nav id="primaryNav" class="nav-links">
+        <a href="{% url 'home' %}" class="nav-item">Home</a>
+        <a href="{% url 'about_us' %}" class="nav-item">About us</a>
+        <a href="{% url 'rental' %}" class="nav-item">Rental</a>
+        <a href="{% url 'contact_us' %}" class="nav-item">Contact</a>
+      </nav>
+
+      <!-- Right: search + icons -->
+      <div class="right-actions">
+        <form action="#" method="get" class="search-form">
+          <i class="bx bx-search"></i>
+          <input type="text" name="q" placeholder="Search" aria-label="Search">
+        </form>
+
+        <a href="{% url 'cart' %}" class="icon-btn">
+          <i class="bx bx-shopping-bag"></i>
+          {% if cart_count %}
+            <span class="badge">{{ cart_count }}</span>
+          {% endif %}
+        </a>
+
+        <a href="{% url 'wishlist' %}" class="icon-btn">
+          <i class="bx bx-heart"></i>
+          {% if wishlist_count %}
+            <span class="badge">{{ wishlist_count }}</span>
+          {% endif %}
+        </a>
+
+        <a href="{% url 'login' %}" class="icon-btn">
+          <i class="bx bx-user-circle"></i>
+        </a>
+
+        <!-- Hamburger for small screens -->
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+          <i class="bx bx-menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>

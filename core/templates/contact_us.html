@@ -1,0 +1,54 @@
+{% extends "layout/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/about-contact.css' %}">
+
+
+<section class="banner">
+  <img src="{{ contact.banner.url }}" alt="Contact Us Banner">
+  <h1>Contact Us</h1>
+</section>
+
+<div class="breadcrumb">
+  <a href="{% url 'home' %}">Home</a> > Contact Us
+</div>
+
+<section class="contact-section">
+  <div class="contact-form">
+    <h2>Get in <span class="highlight">Touch</span></h2>
+    <p>Have a question? Need help choosing the perfect jewellery for your big day? We’re here to help! Reach out to us via phone, email, or drop us a message anytime.</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <input type="text" name="name" placeholder="Name *" required>
+      <input type="email" name="email" placeholder="Email *" required>
+      <input type="text" name="phone" placeholder="Phone number *" required>
+      <select name="found">
+        <option value="find">How did You find us?</option>
+        <option value="Google">Google</option>
+        <option value="Facebook">Facebook</option>
+        <option value="Instagram">Instagram</option>
+        <option value="Friends/Family">Friends/Family</option>
+        <option value="Other">Other</option>
+      </select>
+      <button type="submit">SEND</button>
+    </form>
+
+    {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+          <p class="{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="contact-info">
+    <p><i class="bx bx-phone"></i> PHONE <br> <span>+911234567890</span></p>
+    <p><i class="bx bx-printer"></i> FAX <br> <span>0421 455 4555</span></p>
+    <p><i class="bx bx-envelope"></i> EMAIL <br> <span>info@MegaJewellery.com</span></p>
+  </div>
+</section>
+{% endblock %}

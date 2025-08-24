@@ -1,0 +1,35 @@
+{% extends "layout/base.html" %}
+{% load static %}
+{% block title %}Wishlist | Mega Jewellery{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/rental.css' %}">
+<div class="mj-container breadcrumb"><a href="{% url 'home' %}">Home</a> <span>›</span> <span>Wishlist</span></div>
+<div class="mj-container">
+  <section class="cards cards-4">
+    {% for p in page_obj %}
+      <article class="card">
+        <div class="card-img">
+          <img src="{{ p.main_image.url }}" alt="{{ p.name }}">
+          <form action="{% url 'wishlist_toggle' p.id %}" method="post" class="wish-form">
+            {% csrf_token %}
+            <button type="submit" class="heart filled"><i class='bx bxs-heart'></i></button>
+          </form>
+        </div>
+        <div class="card-body">
+          <div class="row1">
+            <h3 class="pname">{{ p.name }}</h3>
+            <div class="rating"><i class='bx bxs-star'></i>{{ p.rating }}</div>
+          </div>
+          <div class="tagline">{{ p.short_tagline }}</div>
+          <div class="row2">
+            <div class="price">₹{{ p.price_per_day|floatformat:0 }}<span>/day</span></div>
+            <a href="#" class="rent-btn">Rent Now</a>
+          </div>
+        </div>
+      </article>
+    {% empty %}
+      <p>No items in wishlist.</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

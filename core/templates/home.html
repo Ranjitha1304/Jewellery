@@ -1,0 +1,378 @@
+{% extends "layout/base.html" %}
+{% load static %}
+
+{% block title %}Home | Mega Jewellery{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+
+<!-- =========================
+     HERO (Banner) 
+     Left: fixed heading + copy + button
+     Right: portrait image from Admin (HomeBanner.image)
+     Background image: replace the static file with your own
+========================== -->
+<section class="home-hero" style="background-image:url('{% static "images/7.webp" %}');">
+  <div class="mj-container hero-inner">
+    <div class="hero-left">
+      <h1>Rent luxury jewellery for weddings, parties &amp; special occasions</h1>
+      <p>Premium designs. Professional hygiene &amp; care.</p>
+      <p>Flexible rentals for every event.</p>
+      <p>Doorstep delivery &amp; easy returns.</p>
+      <a class="btn-collection" href="{% url 'rental' %}">Collection</a>
+    </div>
+
+    <div class="hero-right">
+      {% if home_banner and home_banner.image %}
+        <img src="{{ home_banner.image.url }}" alt="Featured jewellery">
+      {% else %}
+        <img src="{% static 'images/hero-portrait-placeholder.jpg' %}" alt="Featured jewellery">
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- =========================
+     SHOP BY CATEGORY
+     Admin-managed cards (name + image + link) via HomeCategory
+========================== -->
+<section class="home-section mj-container">
+
+<div class="shop-category">
+  <h2>Shop by Category</h2>
+  <p>Jewelry curated for every style</p>
+  <div class="category-flex">
+{% for cat in home_categories %}
+  <a href="{{ cat.get_absolute_url }}" class="category-card">
+    {% if cat.image %}
+      <img src="{{ cat.image.url }}" alt="{{ cat.display_name|default:cat.category.name }}">
+    {% else %}
+      <img src="{% static 'images/category-placeholder.jpg' %}" alt="No image available">
+    {% endif %}
+    <h3>{{ cat.display_name|default:cat.category.name }}</h3>
+  </a>
+{% endfor %}
+  </div>
+</div>
+  
+</section>
+
+<!-- =========================
+     NEW ARRIVALS
+     Admin-pinned products via HomeNewArrival
+     Card UI mirrors rental cards (heart, name, tagline, rating, price/day, Rent Now)
+========================== -->
+<section class="home-section mj-container">
+  <div class="section-head">
+    <h2>New Arrivals</h2>
+    <p>Explore the new additions to our collection</p>
+  </div>
+
+  <div class="product-grid">
+    {% for p in new_arrivals %}
+      <article class="card">
+        <div class="card-img">
+          <a href="{% url 'product_detail' p.slug %}">
+
+ {% if p.main_image %}
+          <img src="{{ p.main_image.url }}" alt="{{ p.name }}">
+        {% else %}
+          <img src="{% static 'images/product-placeholder.jpg' %}" alt="No image available">
+        {% endif %}
+                </a>
+
+          <!-- wishlist heart -->
+          <form action="{% url 'wishlist_toggle' p.id %}" method="post" class="wish-form">
+            {% csrf_token %}
+            {% if p.id in wishlist_ids %}
+              <button type="submit" class="heart filled" title="Remove from wishlist">
+                <i class='bx bxs-heart'></i>
+              </button>
+            {% else %}
+              <button type="submit" class="heart" title="Add to wishlist">
+                <i class='bx bx-heart'></i>
+              </button>
+            {% endif %}
+          </form>
+        </div>
+
+        <div class="card-body">
+          <div class="row1">
+            <h3 class="pname">
+              <a href="{% url 'product_detail' p.slug %}">{{ p.name }}</a>
+            </h3>
+            <div class="rating"><i class='bx bxs-star'></i>{{ p.rating }}</div>
+          </div>
+
+          <div class="tagline">
+            {% if p.short_tagline %}{{ p.short_tagline }}{% else %}&nbsp;{% endif %}
+          </div>
+
+          <div class="row2">
+            <div class="price">₹{{ p.price_per_day|floatformat:0 }}<span>/day</span></div>
+            <a href="{% url 'product_detail' p.slug %}" class="rent-btn">Rent Now</a>
+          </div>
+        </div>
+      </article>
+    {% empty %}
+      <p class="empty-note">No products selected yet. Add them in Admin → Home new arrivals.</p>
+    {% endfor %}
+  </div>
+</section>
+
+
+
+
+<!-- Sparkle Deal Section -->
+<section class="sparkle-deal" style="background-image: url('{% static "images/7.webp" %}');">
+  <div class="sparkle-content">
+    {% if sparkle and sparkle.image %}
+      <img src="{{ sparkle.image.url }}" alt="Sparkle Deal">
+    {% endif %}
+    <div class="sparkle-text">
+      <h3>This Week’s Sparkle Deal</h3>
+      <p>
+        New here? We’re glad you came! Enjoy 10% off your first order as a welcome gift.
+        Use code <strong>WELCOME10</strong> at checkout and experience luxury with every piece.
+      </p>
+      <a href="{% url 'rental' %}" class="btn-green">Rent Now</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- Trending Now Section -->
+<section class="trending">
+  <h2>Trending Now</h2>
+  <p>Bestselling styles you won’t want to miss!</p>
+
+  <!-- First block -->
+  <div class="trend-block">
+    {% if trending_sections.0.image %}
+      <img src="{{ trending_sections.0.image.url }}" alt="Trending 1">
+    {% endif %}
+    <div class="trend-text">
+      <h3>Modern Bold & Beautiful</h3>
+      <h4>Effortless gold for everyday elegance</h4>
+      <p>
+        Our minimal gold jewelry is about embracing the beauty of simplicity while maintaining
+        a bold sense of style. From dainty chains to sleek bangles, this collection is for those
+        who believe that less is more but never less in quality or craftsmanship. Ready to be a part
+        of your daily wear, these pieces shine without being over the top.
+      </p>
+      <a href="{% url 'rental' %}" class="btn-green">Explore</a>
+    </div>
+  </div>
+
+  <!-- Second block -->
+  <div class="trend-block">
+    <div class="trend-text">
+      <h3>Bold & Beautiful</h3>
+      <h4>Timeless elegance with a modern twist</h4>
+      <p>
+        Each piece is crafted to combine tradition and innovation, offering timeless designs
+        reimagined for today’s confident woman. Elevate your style with jewelry that speaks volumes
+        without saying a word.
+      </p>
+      <a href="{% url 'rental' %}" class="btn-green">Explore</a>
+    </div>
+    {% if trending_sections.1.image %}
+      <img src="{{ trending_sections.1.image.url }}" alt="Trending 2">
+    {% endif %}
+  </div>
+
+  <!-- Third block -->
+  <div class="trend-block">
+    {% if trending_sections.2.image %}
+      <img src="{{ trending_sections.2.image.url }}" alt="Trending 3">
+    {% endif %}
+    <div class="trend-text">
+      <h3>Bridal Glow</h3>
+      <h4>For the big day and beyond</h4>
+      <p>
+        Perfect for work, casual outings, or special events, our essentials collection
+        blends seamlessly into your lifestyle. These designs prioritize comfort and elegance
+        while ensuring you always look polished and refined.
+      </p>
+      <a href="{% url 'rental' %}" class="btn-green">Explore</a>
+    </div>
+  </div>
+
+</section>
+
+
+
+<!-- SERVICES SECTION -->
+<section class="services-section">
+  <h2>Services</h2>
+  <p class="subtitle">Trust us with your jewelry</p>
+
+  <div class="services-cards">
+    {% for service in services %}
+    <div class="service-card">
+      <img src="{{ service.image.url }}" alt="{{ service.title }}">
+      <h3>{{ service.title }}</h3>
+      <p>{{ service.subtitle }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CUSTOMER STORIES SECTION -->
+<section class="customer-section">
+  <h2>Customer Stories</h2>
+  <p class="subtitle">What Our Customers Are Saying</p>
+
+  <div class="customer-cards">
+    <div class="customer-card">
+      <div class="card-content">
+      <span class="quote">❝</span>
+      <p>
+        The bridal jewelry I ordered for my wedding was absolutely stunning. 
+        The detailing was so intricate, and it looked even better in person. 
+        Their team ensured timely delivery, and the packaging was beautiful. 
+        I felt truly special!
+      </p>
+      </div>
+      <div class="customer-info">
+        <img src="{% static 'images/c1.png' %}" alt="Meera" />
+        <div>
+          <h4>Meera Subramanian</h4>
+          <p>Bride | Coimbatore</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="customer-card">
+            <div class="card-content">
+
+      <span class="quote">❝</span>
+      <p>
+        I bought a minimal gold chain and ring — they're now part of my everyday style. 
+        The designs are sleek and elegant, perfect for professionals. 
+        What impressed me most was their flexible payment option and customer support.
+      </p>
+      </div>
+      <div class="customer-info">
+        <img src="{% static 'images/c2.png' %}" alt="Arun" />
+        <div>
+          <h4>Arun Raj</h4>
+          <p>Engineer | Coimbatore</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="customer-card">
+            <div class="card-content">
+
+      <span class="quote">❝</span>
+      <p>
+        Their statement earrings and bangles are just wow! 
+        I use them for both casual wear and styling clients. 
+        Every piece feels handcrafted with care. 
+        Plus, being able to get it all with free shipping and quick service 
+        made the experience smooth and joyful.
+      </p>
+      </div>
+      <div class="customer-info">
+        <img src="{% static 'images/c3.png' %}" alt="Divya" />
+        <div>
+          <h4>Divya Natarajan</h4>
+          <p>Studio | Coimbatore</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="faq-section mj-container">
+  <h2>Frequently Asked Questions</h2>
+  <p>Answers to your most common queries</p>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question">
+        Do you offer free shipping?
+        <span class="faq-icon">&#9662;</span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes, we offer free shipping across India on all orders, with no minimum purchase required.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        What payment methods do you accept?
+        <span class="faq-icon">&#9662;</span>
+      </button>
+      <div class="faq-answer">
+        <p>We accept credit/debit cards, UPI, net banking, and offer flexible EMI options through selected providers</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Can I return or exchange a product?
+        <span class="faq-icon">&#9662;</span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes, we offer a 7-day day return and exchange policy. Items must be unused, in original condition and with all packing intact.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Do you offer customization or personalized jewelry?
+        <span class="faq-icon">&#9662;</span>
+      </button>
+      <div class="faq-answer">
+        <p>Absolutely! We offer customized engraving, design consultations, and made-to-order jewelery. Contact our team for details.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Do you ship to Coimbatore and other Tier 2 cities?
+        <span class="faq-icon">&#9662;</span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes, we deliver pan India, including Coimbatore and other Towns and cities via trusted courier partrners.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll(".faq-question").forEach(button => {
+    button.addEventListener("click", () => {
+      const faqItem = button.parentElement;
+      const isActive = faqItem.classList.contains("active");
+
+      // close all
+      document.querySelectorAll(".faq-item").forEach(item => {
+        item.classList.remove("active");
+        item.querySelector(".faq-answer").style.maxHeight = null;
+        item.querySelector(".faq-icon").innerHTML = "&#9662;"; // down arrow
+      });
+
+      // open clicked
+      if (!isActive) {
+        faqItem.classList.add("active");
+        const answer = faqItem.querySelector(".faq-answer");
+        answer.style.maxHeight = answer.scrollHeight + "px";
+        button.querySelector(".faq-icon").innerHTML = "&#9652;"; // up arrow
+      }
+    });
+  });
+</script>
+
+
+
+
+
+
+
+
+{% endblock %}

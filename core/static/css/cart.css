@@ -1,0 +1,50 @@
+.cart-wrap { margin: 24px auto 60px; }
+.cart-wrap h1 { margin-bottom: 16px; }
+
+.cart-head, .cart-row {
+  display: grid;
+  grid-template-columns: 2fr 1.3fr .8fr .8fr .9fr .4fr;
+  gap: 12px; align-items: center;
+}
+.cart-head { padding: 10px 0; color: #666; border-bottom: 1px solid #eee; }
+.cart-row { padding: 14px 0; border-bottom: 1px solid #f2f2f2; }
+
+.c-product { display: flex; gap: 12px; align-items: center; }
+.c-product img { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; }
+.c-name { color: #111; text-decoration: none; font-weight: 600; }
+
+.c-options { color: #555; font-size: 14px; }
+
+.c-qty form { display: inline-flex; align-items: center; gap: 8px; }
+.c-qty button { width: 32px; height: 32px; border: none; background: #e9f8ef; border-radius: 8px; cursor: pointer; }
+.c-qty span { width: 26px; text-align: center; display: inline-block; }
+
+.c-price, .c-total { font-weight: 600; }
+
+.c-remove .remove { width: 32px; height: 32px; border: none; border-radius: 8px; background: #ffe9e9; cursor: pointer; }
+
+.cart-summary { max-width: 420px; margin-left: auto; margin-top: 16px; border: 1px solid #eee; border-radius: 12px; padding: 16px; }
+.cart-summary .row { display: flex; justify-content: space-between; padding: 8px 0; }
+.cart-summary .total { font-size: 18px; font-weight: 700; border-top: 1px dashed #eee; margin-top: 8px; padding-top: 12px; }
+.cart-summary .clear { margin-top: 12px; width: 100%; border: none; padding: 12px; border-radius: 10px; background: #222; color: #fff; cursor: pointer; }
+.cart-summary .checkout { margin-top: 12px; width: 100%; border: none; padding: 12px; border-radius: 10px; background: green; color: #fff; cursor: pointer; }
+
+
+.messages {
+  margin: 15px 0;
+}
+
+.msg.success {
+  background: #e6ffed;
+  border: 1px solid #22c55e;
+  color: #16a34a;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .cart-head { display: none; }
+  .cart-row { grid-template-columns: 1fr; gap: 8px; }
+  .cart-summary { margin: 24px 0 0; }
+}
